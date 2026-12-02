@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Chapter</title>
+<meta name="description" content="Next Chapter is a concept company set in 2035: an AI chief of staff for the decade around retirement in Brazil, covering money, time, home, health and purpose.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Next Chapter · Plan the life, not just the money (Concept, 2035)">
+<meta property="og:description" content="Next Chapter is a concept company set in 2035: an AI chief of staff for the decade around retirement in Brazil, covering money, time, home, health and purpose.">
+<meta name="theme-color" content="#EFF1EE">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%230E9F6E'%3E%3Crect x='2' y='3.5' width='9.5' height='17' rx='2.2'/%3E%3Crect x='13.4' y='5' width='2.4' height='14' rx='1.2' opacity='.72'/%3E%3Crect x='17.5' y='6.5' width='2.2' height='11' rx='1.1' opacity='.48'/%3E%3Crect x='21.2' y='8' width='1.8' height='8' rx='.9' opacity='.28'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+/* ==========================================================================
+   Next Chapter · design system
+   Direction C: "lab by day, chapters at night"
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  /* Light base */
+  --bg: #EFF1EE;
+  --bg-white: #FFFFFF;
+  --ink: #0B0F0D;
+  --ink-soft: #4A5350;          /* 7.6:1 on white, 7.1:1 on --bg */
+  --line: #E1E5E3;
+  --line-strong: #CBD2CF;
+
+  /* Night chapters */
+  --night: #0A0F0D;
+  --night-raise: #111916;
+  --night-ink: #EEF3F1;
+  --night-soft: #B4C2BC;        /* 10.4:1 on --night; stays above 4.5:1 over the gradient */
+  --night-line: rgba(255, 255, 255, .12);
+
+  /* Brand accent: emerald */
+  --accent: #19C37D;            /* fills; ink text on it 8.4:1 */
+  --accent-hover: #2AD38C;
+  --accent-strong: #0E9F6E;     /* logo mark, icons on light */
+  --accent-text: #047857;       /* emerald text on light: 5.5:1 white, 5.1:1 --bg */
+  --accent-glow: #34E3A0;       /* emerald on night */
+
+  /* Author / assumption layer: violet (daggers, Epilogue) */
+  --note: #5B4BE0;              /* 6.0:1 on white, 5.5:1 on --bg */
+  --note-glow: #A99CFF;         /* on night */
+
+  /* Domains: light (icons, 3:1+) and night variants */
+  --d-money: #0E9F6E;   --dn-money: #34E3A0;
+  --d-time: #5B5BF0;    --dn-time: #A5A5FF;
+  --d-home: #A97A06;    --dn-home: #F2C14E;
+  --d-health: #0891B2;  --dn-health: #5BD6EC;
+  --d-purpose: #C026D3; --dn-purpose: #F08CF7;
+
+  /* Type */
+  --font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-base: 1.125rem;                                   /* 18px */
+  --fs-lead: clamp(1.1875rem, 1.1rem + .35vw, 1.3125rem); /* 19–21px */
+  --fs-small: 1rem;                                      /* 16px */
+  --fs-xs: .875rem;                                      /* 14px desktop, 16px mobile */
+  --fs-h1: clamp(2.75rem, 1.93rem + 3.48vw, 4.5rem);     /* 44–72px */
+  --fs-h2: clamp(2rem, 1.53rem + 1.99vw, 3rem);          /* 32–48px */
+  --fs-h3: clamp(1.375rem, 1.26rem + .5vw, 1.625rem);    /* 22–26px */
+  --fs-stat: clamp(2.5rem, 1.9rem + 2.4vw, 3.75rem);     /* 40–60px */
+  --measure: 66ch;
+
+  /* Space (8px scale) */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px;
+  --s6: 48px; --s8: 64px; --s10: 80px; --s12: 96px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --section-pad: clamp(64px, 5vw + 40px, 96px);
+  --header-h: 72px;
+
+  /* Shape */
+  --radius: 18px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(11, 15, 13, .04), 0 2px 10px rgba(11, 15, 13, .04);
+  --shadow-md: 0 2px 6px rgba(11, 15, 13, .05), 0 16px 40px rgba(11, 15, 13, .08);
+  --shadow-lg: 0 10px 30px rgba(11, 15, 13, .12), 0 40px 80px rgba(11, 15, 13, .18);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (max-width: 767px) {
+  :root { --fs-xs: 1rem; } /* no text under 16px on mobile */
+}
+
+/* Domain hooks: any element with data-domain gets --d (light) and --dn (night) */
+[data-domain="money"]   { --d: var(--d-money);   --dn: var(--dn-money); }
+[data-domain="time"]    { --d: var(--d-time);    --dn: var(--dn-time); }
+[data-domain="home"]    { --d: var(--d-home);    --dn: var(--dn-home); }
+[data-domain="health"]  { --d: var(--d-health);  --dn: var(--dn-health); }
+[data-domain="purpose"] { --d: var(--d-purpose); --dn: var(--dn-purpose); }
+[data-domain="all"]     { --d: var(--ink-soft);  --dn: var(--night-soft); }
+.section--night [data-domain] { --d: var(--dn); }
+
+/* 2. Base ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: inherit;
+  margin: 0 0 var(--s2);
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); letter-spacing: -.045em; line-height: 1.0; }
+h2 { font-size: var(--fs-h2); letter-spacing: -.035em; line-height: 1.06; max-width: 18em; margin-bottom: var(--s3); }
+h3 { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+h4 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
+
+p { margin: 0 0 var(--s2); max-width: var(--measure); text-wrap: pretty; }
+ul, ol { margin: 0 0 var(--s2); padding-left: 1.25em; }
+li { max-width: var(--measure); }
+strong { font-weight: 620; }
+
+a { color: var(--accent-text); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--ink); }
+
+svg { flex-shrink: 0; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection { background: rgba(25, 195, 125, .3); color: var(--ink); }
+
+/* Icons: 24-unit grid, 1.75 stroke */
+.icon {
+  width: 24px; height: 24px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+.icon-sm { width: 18px; height: 18px; }
+.icon-lg { width: 32px; height: 32px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* 3. Layout & surfaces ----------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(1180px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { position: relative; padding-block: var(--section-pad); }
+.section--white { background: var(--bg); }
+
+/* Night chapters: deep green-black, emerald + violet glow, dot texture */
+.section--night {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(85% 90% at 108% -8%, rgba(52, 227, 160, .34), transparent 60%),
+    radial-gradient(60% 80% at 0% 100%, rgba(124, 108, 255, .30), transparent 64%),
+    linear-gradient(135deg, #0B1411 0%, #0D2A1F 50%, #0C3F2C 100%);
+  color: var(--night-ink);
+}
+.section--night :where(p) { color: var(--night-soft); }
+.section--night a:not(.btn) { color: var(--accent-glow); }
+.section--night a:not(.btn):hover { color: var(--night-ink); }
+.section--night :focus-visible { outline-color: var(--accent-glow); }
+
+
+.grid { display: grid; gap: var(--s3); }
+.grid-auto { --min: 260px; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min)), 1fr)); }
+
+/* Section head: eyebrow (CH 01 · label) + H2 + lead */
+.eyebrow {
+  display: block;
+  width: fit-content;
+  margin: 0 0 var(--s2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.section--night .eyebrow { color: var(--accent-glow); }
+.lead { font-size: var(--fs-lead); color: var(--ink-soft); max-width: 58ch; }
+.section--night .lead { color: var(--night-soft); }
+
+/* 4. Components ------------------------------------------------------------ */
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: 16px; top: -120px; z-index: 1000;
+  padding: 12px 20px;
+  background: var(--ink); color: var(--bg-white);
+  border-radius: var(--radius-pill);
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: 12px; color: var(--bg-white); }
+
+/* Reading-progress bar */
+.progress {
+  position: fixed; inset: 0 0 auto 0; height: 3px;
+  z-index: 200; pointer-events: none;
+}
+.progress-bar {
+  display: block; height: 100%;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+
+/* Concept ribbon */
+.ribbon {
+  background: var(--ink); color: #E3EAE7;
+  font-size: var(--fs-xs); line-height: 1.45;
+  text-align: center;
+  padding-block: 9px;
+}
+.ribbon p { margin: 0 auto; max-width: none; }
+.ribbon a { color: var(--accent-glow); font-weight: 600; white-space: nowrap; }
+.ribbon a:hover { color: var(--bg-white); }
+.ribbon :focus-visible { outline-color: var(--accent-glow); }
+
+/* Sticky header */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex; align-items: center; gap: var(--s3);
+  min-height: var(--header-h);
+}
+.logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px;
+  color: var(--ink); text-decoration: none;
+  font-family: var(--font-sans); font-size: 1.3125rem; font-weight: 620; letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.logo:hover { color: var(--ink); }
+.logo-mark { width: 24px; height: 24px; color: var(--accent-strong); }
+
+.site-nav { margin-left: auto; }
+.site-nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.site-nav li { max-width: none; }
+.site-nav a {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; padding: 8px 12px;
+  color: var(--ink); text-decoration: none;
+  font-size: var(--fs-small); font-weight: 500;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+.site-nav a:hover { background: rgba(11, 15, 13, .06); color: var(--ink); }
+.site-nav a[aria-current="true"] { background: var(--bg-white); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.site-nav a[aria-current="true"]::before {
+  content: ""; width: 6px; height: 6px; margin-right: 8px;
+  border-radius: 50%; background: var(--accent);
+}
+.site-nav .nav-cta-mobile { display: none; }
+
+.menu-toggle { display: none; }
+
+/* 960–1179px: full nav, compacted so it fits on one line */
+@media (min-width: 960px) and (max-width: 1179px) {
+  .header-inner { gap: 12px; padding-inline: 24px; }
+  .logo { font-size: 1.1875rem; gap: 8px; }
+  .site-nav ul { gap: 0; }
+  .site-nav a { padding-inline: 8px; font-size: .9375rem; }
+  .header-cta .btn-arrow { display: none; }
+  .site-header .header-cta { padding-inline: 18px; font-size: .9375rem; }
+}
+
+@media (max-width: 959px) {
+  .js .menu-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-left: auto;
+    min-height: 44px; padding: 8px 16px 8px 12px;
+    background: var(--bg-white); color: var(--ink);
+    border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+    font: 600 var(--fs-small)/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .js .menu-toggle:hover { border-color: var(--ink); }
+  .js .site-nav {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    margin: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+  }
+  .js .site-nav.is-open { display: block; }
+  .js .site-nav ul {
+    flex-direction: column; gap: 2px;
+    max-width: calc(1180px + 2 * var(--gutter));
+    margin-inline: auto;
+    padding: var(--s1) var(--gutter) var(--s2);
+  }
+  .js .site-nav a { display: flex; min-height: 52px; font-size: 1.125rem; border-radius: var(--radius-sm); }
+  .site-nav .nav-cta-mobile { display: block; }
+  .site-nav .nav-cta-mobile a { color: var(--accent-text); font-weight: 650; }
+  /* Without JS: nav wraps under the logo and the header scrolls away */
+  .no-js .site-header { position: static; }
+  .no-js .header-inner { flex-wrap: wrap; padding-block: var(--s1); }
+  .no-js .site-nav { order: 3; flex-basis: 100%; margin-left: 0; }
+  .no-js .site-nav ul { flex-wrap: wrap; }
+}
+@media (max-width: 639px) {
+  .site-header .header-cta { display: none; }
+}
+@media (max-width: 359px) {
+  .js .menu-toggle { padding: 8px 12px; }
+  .menu-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 640px) {
+  .site-nav .nav-cta-mobile { display: none; }
+}
+
+/* Buttons: pills, optional circular arrow */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 48px; padding: 10px 24px;
+  border: 1px solid transparent; border-radius: var(--radius-pill);
+  font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.2; letter-spacing: -.005em;
+  text-decoration: none; text-align: center;
+  cursor: pointer;
+  transition: transform .2s var(--ease);
+}
+.btn:has(.btn-arrow) { padding-right: 8px; }
+.btn:active { transform: translateY(1px); }
+.btn-arrow {
+  display: inline-grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  transition: transform .25s var(--ease);
+}
+.btn-arrow .icon { width: 16px; height: 16px; stroke-width: 2.2; }
+.btn:hover .btn-arrow { transform: translateX(3px); }
+
+.btn-primary { background: var(--accent); color: var(--ink); }
+.btn-primary:hover { background: var(--accent-hover); color: var(--ink); }
+.btn-primary .btn-arrow { background: var(--ink); color: var(--accent-glow); }
+
+.btn-secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-secondary:hover { background: var(--ink); color: var(--bg-white); }
+.btn-secondary .btn-arrow { background: var(--ink); color: var(--bg-white); }
+.btn-secondary:hover .btn-arrow { background: var(--accent); color: var(--ink); }
+
+.btn-dark { background: var(--ink); color: var(--bg-white); }
+.btn-dark:hover { background: #1C2622; color: var(--bg-white); }
+.btn-dark .btn-arrow { background: var(--accent-glow); color: var(--ink); }
+
+.btn-ghost { background: transparent; color: inherit; padding-inline: 16px; }
+.btn-ghost:hover { background: rgba(11, 15, 13, .06); color: inherit; }
+
+.section--night .btn-secondary { color: var(--night-ink); border-color: rgba(255, 255, 255, .4); }
+.section--night .btn-secondary:hover { background: var(--night-ink); color: var(--ink); }
+.section--night .btn-secondary .btn-arrow { background: var(--night-ink); color: var(--ink); }
+.section--night .btn-ghost:hover { background: rgba(255, 255, 255, .08); }
+
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; transform: none; }
+.btn[disabled] .btn-arrow { transform: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.header-cta { min-height: 44px; padding-block: 6px; white-space: nowrap; font-size: .9375rem; }
+.header-cta .btn-arrow { width: 28px; height: 28px; }
+
+/* Cards */
+.card {
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s4);
+}
+.card > :last-child { margin-bottom: 0; }
+.section--night .card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .025));
+  border-color: var(--night-line);
+}
+@media (max-width: 767px) { .card { padding: var(--s3); } }
+
+/* Domain chips */
+.chips { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px 4px 8px;
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-size: var(--fs-xs); font-weight: 500; line-height: 1.35;
+  white-space: nowrap;
+}
+.chip .icon { width: 18px; height: 18px; color: var(--d, var(--ink-soft)); }
+.section--night .chip { background: rgba(255, 255, 255, .06); border-color: var(--night-line); color: var(--night-ink); }
+
+/* Domain icon badge */
+.domain-badge {
+  display: inline-grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 14px;
+  color: var(--d);
+  background: color-mix(in srgb, var(--d) 10%, var(--bg-white));
+  border: 1px solid color-mix(in srgb, var(--d) 22%, var(--bg-white));
+}
+.section--night .domain-badge {
+  background: color-mix(in srgb, var(--d) 14%, transparent);
+  border-color: color-mix(in srgb, var(--d) 30%, transparent);
+}
+
+sup { font-size: .6em; line-height: 0; vertical-align: .55em; }
+@media (max-width: 767px) { sup { font-size: max(.6em, 1rem); vertical-align: .35em; } }
+.section--night .section--night 
+/* Source citation */
+.cite {
+  display: block;
+  margin-top: var(--s1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs); line-height: 1.45; letter-spacing: -.01em;
+  color: var(--ink-soft);
+}
+.section--night .cite { color: var(--night-soft); }
+
+/* Demo disclaimer line */
+.disclaimer {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs); letter-spacing: -.01em;
+  color: var(--ink-soft);
+}
+.section--night .disclaimer { color: var(--night-soft); }
+
+/* Big number over a short accent rule */
+.stat-num {
+  display: block;
+  font-size: var(--fs-stat); font-weight: 520; line-height: 1;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-rule { display: block; width: 40px; height: 2px; margin: 16px 0 12px; background: var(--accent); border-radius: 2px; }
+.section--night .stat-rule { background: var(--accent-glow); }
+.stat-label { display: block; font-size: var(--fs-small); color: var(--ink-soft); max-width: 28ch; }
+.section--night .stat-label { color: var(--night-soft); }
+
+/* Phone mockup (CSS only), dark device with glowing screen */
+.phone {
+  position: relative;
+  width: min(100%, 340px);
+  margin-inline: auto;
+  padding: 11px;
+  background: #0B0F0D;
+  border-radius: 48px;
+  box-shadow: var(--shadow-lg), inset 0 0 0 1.5px #26302C;
+}
+.phone::before { /* speaker island */
+  content: "";
+  position: absolute; top: 22px; left: 50%; z-index: 3;
+  width: 90px; height: 26px;
+  background: #000; border-radius: var(--radius-pill);
+  transform: translateX(-50%);
+}
+.phone-screen {
+  position: relative;
+  display: flex; flex-direction: column;
+  min-height: 600px;
+  overflow: hidden;
+  border-radius: 38px;
+  background:
+    radial-gradient(90% 55% at 75% 0%, rgba(52, 227, 160, .30), transparent 62%),
+    radial-gradient(80% 50% at 0% 100%, rgba(124, 108, 255, .22), transparent 70%),
+    #0E1412;
+  color: var(--night-ink);
+}
+
+/* Modal dialog (native <dialog>) */
+.modal {
+  width: min(520px, calc(100vw - 32px));
+  padding: var(--s5) var(--s4) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-white); color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+.modal::backdrop { background: rgba(10, 15, 13, .6); }
+.modal h2 { font-size: var(--fs-h3); max-width: none; }
+
+/* 6. Footer ---------------------------------------------------------------- */
+.site-footer {
+  background: var(--night);
+  color: var(--night-soft);
+  padding-block: var(--s8) var(--s5);
+  font-size: var(--fs-small);
+}
+.site-footer a:not(.btn) { color: var(--night-ink); }
+.site-footer a:not(.btn):hover { color: var(--accent-glow); }
+.site-footer :focus-visible { outline-color: var(--accent-glow); }
+.footer-legal { font-size: var(--fs-xs); max-width: none; }
+.footer-note { margin-bottom: var(--s1); font-size: var(--fs-xs); max-width: none; color: var(--night-soft); }
+
+/* 7. Sections -------------------------------------------------------------- */
+
+/* Shared sub-label (h3) above a block: "Decision timeline", "Lifecycle"… */
+.label-h {
+  max-width: none;
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 var(--s3);
+  font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; line-height: 1.4;
+  color: var(--ink-soft);
+}
+.label-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.section--night .label-h { color: var(--night-soft); }
+.section--night .label-h::after { background: var(--night-line); }
+
+.point-icon {
+  display: inline-grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--bg-white); border: 1px solid var(--line);
+  color: var(--accent-strong);
+}
+.section--night .point-icon { background: rgba(52, 227, 160, .08); border-color: rgba(52, 227, 160, .25); color: var(--accent-glow); }
+
+/* 4.0 Hero ---------------------------------------------------------------- */
+.hero { padding-block: clamp(48px, 6vw, 88px) clamp(64px, 7vw, 112px); overflow: hidden; }
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(40px, 6vw, 88px); align-items: center;
+}
+.hero h1 { margin-bottom: var(--s3); max-width: 10.5em; }
+.hero .lead { margin-bottom: var(--s4); }
+.trust-line { list-style: none; padding: 0; margin: var(--s4) 0 0; display: grid; gap: 10px; font-size: var(--fs-small); color: var(--ink-soft); }
+.trust-line li { display: flex; align-items: flex-start; gap: 10px; }
+.trust-line a { display: inline-block; padding: 12px 0; margin: -12px 0; color: inherit; text-decoration-color: var(--accent-strong); }
+.trust-line a:hover { color: var(--ink); }
+.trust-line .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--accent-strong); stroke-width: 2.4; }
+.hero-visual { position: relative; isolation: isolate; }
+.hero-visual::before {
+  content: ""; position: absolute; z-index: -1; inset: 6% -8% -2%;
+  background: radial-gradient(closest-side, rgba(25, 195, 125, .30), rgba(124, 108, 255, .10) 62%, transparent);
+}
+@media (max-width: 899px) { .hero-grid { grid-template-columns: 1fr; } }
+
+/* Lock screen: "A morning in 2035" */
+.lock { padding: 64px 14px 18px; }
+.lock-time { margin: 0; text-align: center; font-size: 4rem; font-weight: 300; letter-spacing: -.04em; line-height: 1; color: var(--night-ink); max-width: none; }
+.lock-title {
+  margin: 10px 0 22px; text-align: center; max-width: none;
+  font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--night-soft);
+}
+.notifs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.notif { display: flex; gap: 10px; padding: 12px; border-radius: 18px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .10); }
+.notif-app {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(140deg, var(--accent-glow), var(--accent-strong)); color: var(--ink);
+}
+.notif-app .icon { width: 20px; height: 20px; stroke-width: 2; }
+.notif-body { min-width: 0; flex: 1; }
+.notif-meta { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 2px; font-size: var(--fs-xs); color: var(--night-soft); max-width: none; }
+.notif-meta b { color: var(--night-ink); font-weight: 600; }
+.notif-text { margin: 0; font-size: var(--fs-small); line-height: 1.4; color: var(--night-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .notif { animation: notif-in .7s var(--ease) both; animation-delay: calc(.5s + var(--i) * .7s); }
+}
+@keyframes notif-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* 4.1 Why it matters -------------------------------------------------- */
+
+.moments-list { position: relative; list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: var(--s3); grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.moments-list::before { content: ""; position: absolute; left: 9px; right: 9px; top: 8px; height: 2px; background: linear-gradient(90deg, var(--night-line), var(--accent-glow) 72%, var(--night-line)); }
+.moments-list li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: var(--s5); }
+.moments-list li::before { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--night); border: 2px solid var(--night-soft); }
+.moments-list .moment--stop::before { background: var(--accent-glow); border-color: var(--accent-glow); box-shadow: 0 0 0 6px rgba(52, 227, 160, .18); }
+.moment-when { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--night-soft); }
+.moment--stop .moment-when { color: var(--accent-glow); }
+.moments-list .moment-what { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: var(--night-ink); }
+@media (max-width: 959px) {
+  .moments-list { grid-template-columns: 1fr; padding-left: 34px; }
+  .moments-list::before { left: 8px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(var(--night-line), var(--accent-glow) 72%, var(--night-line)); }
+  .moments-list li { padding-top: 0; }
+  .moments-list li::before { left: -34px; top: 2px; }
+}
+
+/* Irreversibility badge: icon + text, never color alone */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px 4px 9px; border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong); background: var(--bg-white);
+  font-size: var(--fs-xs); font-weight: 500; line-height: 1.35; white-space: nowrap;
+}
+.badge .icon { width: 16px; height: 16px; stroke-width: 2; color: var(--ink-soft); }
+.badge--yes .icon, .badge--partly .icon { color: var(--d-home); }
+.section--night .badge { border-color: var(--night-line); background: rgba(255, 255, 255, .04); color: var(--night-ink); }
+.section--night .badge .icon { color: var(--night-soft); }
+.section--night .badge--yes { border-color: rgba(242, 193, 78, .45); background: rgba(242, 193, 78, .10); }
+.section--night .badge--yes .icon, .section--night .badge--partly .icon { color: var(--dn-home); }
+
+/* 4.2 Product: what you get --------------------------------------------- */
+.plan-across { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: none; margin: var(--s4) 0 var(--s5); }
+.plan-across > span:first-child { margin-right: 4px; font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.layers { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 959px) { .layers { grid-template-columns: 1fr; } }
+.layer { display: flex; flex-direction: column; }
+.layer-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: var(--s3); }
+.layer-step { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
+.layer h3 { margin: 0 0 var(--s1); }
+.layer > p { margin-bottom: var(--s3); color: var(--ink-soft); }
+.layer .ticks { margin: 0; padding-top: var(--s3); border-top: 1px solid var(--line); }
+.neutral-note { display: flex; align-items: flex-start; gap: 12px; max-width: 72ch; margin: var(--s4) 0 0; font-size: var(--fs-small); color: var(--ink-soft); }
+.neutral-note .icon { width: 22px; height: 22px; margin-top: 1px; color: var(--accent-strong); }
+
+/* 4.3 Meet Maestro --------------------------------------------------------- */
+.maestro-grid {
+  display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 112px); align-items: start;
+  margin: var(--s6) 0 var(--s10);
+}
+@media (max-width: 899px) { .maestro-grid { grid-template-columns: 1fr; } }
+
+.phone--chat { width: min(100%, 380px); }
+.phone--chat .phone-screen { min-height: 640px; }
+.chat-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 54px 16px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(10, 15, 13, .55);
+}
+.chat-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-glow); color: var(--ink); }
+.chat-avatar svg { width: 20px; height: 20px; }
+.chat-name { display: block; font-weight: 600; font-size: var(--fs-small); line-height: 1.2; color: var(--night-ink); }
+.chat-status { display: block; font-size: var(--fs-xs); line-height: 1.3; color: var(--night-soft); }
+.chat { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px 12px 20px; }
+.msg { max-width: 86%; padding: 10px 14px; border-radius: 18px; font-size: var(--fs-small); line-height: 1.45; }
+.msg--maestro { align-self: flex-start; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .08); color: var(--night-ink); border-bottom-left-radius: 6px; }
+.msg--member { align-self: flex-end; background: var(--accent); color: var(--ink); font-weight: 500; border-bottom-right-radius: 6px; }
+.msg--card { width: 86%; padding: 0; overflow: hidden; background: rgba(52, 227, 160, .06); border-color: rgba(52, 227, 160, .35); }
+.approval { padding: 14px; }
+.approval-kicker { margin: 0 0 6px; font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-glow); }
+.approval-route { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 6px; font-weight: 600; color: var(--night-ink); }
+.approval-route .icon { width: 18px; height: 18px; color: var(--accent-glow); stroke-width: 2.2; }
+.approval-status { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: var(--fs-xs); color: var(--night-soft); }
+.approval-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-glow); }
+.approve-btn { width: 100%; min-height: 44px; }
+.approval-done { display: flex; gap: 8px; margin: 0; font-size: var(--fs-small); color: var(--night-ink); }
+.approval-done .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--accent-glow); stroke-width: 2.2; }
+.chat-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: var(--s2); }
+.chat-foot .cite { margin: 0; }
+.chat-replay .icon { width: 20px; height: 20px; }
+.no-js .chat-replay { display: none; }
+.chat-col .disclaimer { margin-top: 4px; }
+
+@media (min-width: 900px) { .how { position: sticky; top: calc(var(--header-h) + 40px); } }
+.how .label-h { margin-bottom: var(--s1); }
+.steps3 { position: relative; list-style: none; padding: 0; margin: 0 0 var(--s4); }
+.steps3::before { content: ""; position: absolute; left: 21px; top: 32px; bottom: 32px; width: 2px; background: linear-gradient(var(--night-line), var(--accent-glow)); }
+.steps3 li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s3); padding: var(--s3) 0; }
+.step-n {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  font-family: var(--font-mono); font-weight: 600; color: var(--night-ink); background: var(--night);
+  border: 1px solid var(--night-line);
+  border-color: color-mix(in srgb, var(--accent-glow) calc(var(--lvl) * 30%), transparent);
+}
+.steps3 li:last-child .step-n { background: var(--accent-glow); border-color: var(--accent-glow); color: var(--ink); box-shadow: 0 0 0 6px rgba(52, 227, 160, .15); }
+.steps3 h4 { font-size: var(--fs-h3); margin: 6px 0 var(--s1); }
+.steps3 p { margin: 0; }
+
+.callout {
+  display: flex; align-items: flex-start; gap: var(--s3);
+  padding: var(--s3) var(--s4); border-radius: var(--radius);
+  border: 1px solid rgba(52, 227, 160, .35); background: rgba(52, 227, 160, .07);
+}
+.callout .icon { width: 28px; height: 28px; color: var(--accent-glow); margin-top: 2px; }
+.section--night .callout p { margin: 0; max-width: none; color: var(--night-ink); font-size: var(--fs-lead); }
+@media (max-width: 639px) { .callout { flex-direction: column; gap: var(--s2); padding: var(--s3); } }
+
+/* 4.5 Stories -------------------------------------------------------------- */
+.avatar {
+  display: inline-grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%;
+  font-weight: 650; font-size: 1.125rem; color: var(--ink);
+  background: color-mix(in srgb, var(--d, var(--accent)) 18%, var(--bg-white));
+  border: 1px solid color-mix(in srgb, var(--d, var(--accent)) 40%, var(--bg-white));
+}
+.personas { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 639px) { .personas { grid-template-columns: 1fr; } }
+.persona { position: relative; display: flex; flex-direction: column; height: 100%; margin: 0; }
+.persona::before { content: "“"; position: absolute; top: 6px; right: 22px; font-size: 5rem; font-weight: 600; line-height: 1; color: var(--line-strong); }
+.persona blockquote { margin: 0 0 var(--s3); padding-right: 32px; }
+.persona blockquote p { margin: 0; font-size: 1.0625rem; color: var(--ink); }
+.persona figcaption { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+.persona .avatar { width: 44px; height: 44px; font-size: 1rem; }
+.personas--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 959px) { .personas--3 { grid-template-columns: 1fr; } }
+.persona-name { display: block; font-weight: 600; line-height: 1.3; }
+.persona-role { display: block; font-size: var(--fs-xs); color: var(--ink-soft); line-height: 1.4; }
+
+/* 4.6 Retirement X-Ray ------------------------------------------------------ */
+.quiz { max-width: 820px; margin-top: var(--s5); padding: clamp(24px, 4vw, 48px); }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s3); }
+.quiz-count { margin: 0; font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.quiz-bar { flex: 1; max-width: 280px; height: 6px; border-radius: var(--radius-pill); background: var(--line); overflow: hidden; }
+.quiz-bar span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, .143)); transition: transform .4s var(--ease); }
+.no-js .quiz-top, .no-js .quiz-nav { display: none; }
+.q { border: 0; margin: 0 0 var(--s4); padding: 0; min-width: 0; }
+.js .q:not(.is-active) { display: none; }
+.q legend { padding: 0; margin-bottom: var(--s3); font-size: var(--fs-h3); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px 18px;
+  border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg); cursor: pointer;
+}
+.opt:hover { border-color: var(--ink); }
+.opt input {
+  -webkit-appearance: none; appearance: none; flex-shrink: 0; display: grid; place-items: center;
+  width: 22px; height: 22px; margin: 0; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--bg-white);
+}
+.opt input::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .15s var(--ease); }
+.opt input:checked { border-color: var(--ink); }
+.opt input:checked::before { transform: scale(1); }
+.opt:has(input:checked) { border-color: var(--accent-strong); background: color-mix(in srgb, var(--accent) 10%, var(--bg-white)); box-shadow: inset 0 0 0 1px var(--accent-strong); }
+.opt input:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+.quiz-nav { display: flex; justify-content: space-between; gap: 12px; }
+.quiz-result:focus { outline: none; }
+.quiz-result h3 { margin-bottom: var(--s3); }
+.quiz-result h4 { margin: var(--s4) 0 var(--s2); }
+.bars { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.bar-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 13ch; align-items: center; gap: 12px; }
+.bar-name { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.bar-name .icon { width: 20px; height: 20px; color: var(--d); }
+.bar-track { height: 10px; border-radius: var(--radius-pill); background: var(--line); overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--d); transform-origin: 0 50%; transform: scaleX(var(--v, 0)); transition: transform .6s var(--ease); }
+.bar-status { font-size: var(--fs-xs); font-weight: 600; text-align: right; }
+@media (max-width: 639px) {
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar-track { grid-column: 1 / -1; order: 3; }
+}
+.moves { margin: 0 0 var(--s3); padding-left: 1.4em; }
+.moves li { margin-bottom: 8px; }
+.quiz-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; max-width: 820px; margin-top: var(--s2); }
+.quiz-foot p { margin: 0; }
+.xray-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (max-width: 959px) { .xray-grid { grid-template-columns: 1fr; } }
+.xray-grid .quiz { max-width: none; margin-top: 0; }
+.xray-intro .quiz-foot { display: grid; gap: 8px; margin-top: var(--s4); }
+@media (min-width: 960px) { .xray-intro { position: sticky; top: calc(var(--header-h) + 40px); } }
+
+/* 4.7 Employers privacy panel -------------------------------------------------------- */
+.privacy { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: var(--s5); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.privacy > div { padding: var(--s4); }
+.privacy > div + div { border-left: 1px solid var(--line); background: var(--bg); }
+.privacy h3 { font-size: 1.25rem; }
+.privacy ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.privacy li { display: flex; align-items: flex-start; gap: 10px; }
+.privacy li .icon { width: 20px; height: 20px; margin-top: 3px; stroke-width: 2.2; color: var(--ink-soft); }
+.privacy .see .icon { color: var(--accent-strong); }
+@media (max-width: 767px) {
+  .privacy { grid-template-columns: 1fr; }
+  .privacy > div + div { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* 4.8 Pricing -------------------------------------------------------------- */
+.pricing { list-style: none; padding: 0; margin: var(--s8) 0 var(--s3); display: grid; gap: var(--s2); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1099px) { .pricing { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s5); } }
+@media (max-width: 639px) { .pricing { grid-template-columns: 1fr; } }
+.price-card { position: relative; display: flex; flex-direction: column; }
+.price-card h3 { font-size: 1.25rem; margin: 0 0 var(--s2); }
+.price { display: flex; align-items: baseline; gap: 4px; margin: 0 0 var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.price-amount { font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem); font-weight: 520; letter-spacing: -.045em; line-height: 1; color: inherit; }
+.price-per { font-size: var(--fs-small); color: var(--ink-soft); }
+.ticks { list-style: none; padding: 0; margin: 0 0 var(--s4); display: grid; gap: 10px; font-size: var(--fs-small); }
+.ticks li { display: flex; align-items: flex-start; gap: 10px; }
+.ticks .icon { width: 18px; height: 18px; margin-top: 3px; color: var(--accent-strong); stroke-width: 2.4; }
+.price-card .btn { margin-top: auto; width: 100%; padding-inline: 14px; }
+.price-card--featured { background: radial-gradient(90% 60% at 100% 0%, rgba(52, 227, 160, .38), transparent 62%), linear-gradient(160deg, #0B1411 0%, #0D2A1F 60%, #0C3F2C 100%); border-color: var(--night); color: var(--night-ink); }
+.price-card--featured .price { border-color: var(--night-line); }
+.price-card--featured .price-amount { color: var(--night-ink); }
+.price-card--featured .price-per { color: var(--night-soft); }
+.price-card--featured .ticks .icon { color: var(--accent-glow); }
+.price-ribbon {
+  position: absolute; top: -15px; left: 50%; transform: translateX(-50%); margin: 0; padding: 4px 14px; border-radius: var(--radius-pill);
+  background: var(--accent); font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; white-space: nowrap;
+}
+.section--night .price-ribbon { color: var(--ink); }
+.price-note { font-size: var(--fs-xs); color: var(--ink-soft); }
+.pricing--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 959px) { .pricing--3 { grid-template-columns: 1fr; max-width: 560px; row-gap: var(--s5); } }
+.addon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 0 0 var(--s2); padding: var(--s3) var(--s4); border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--bg-white); }
+.addon p { margin: 0; max-width: 70ch; color: var(--ink-soft); }
+.addon strong { margin-right: 6px; color: var(--ink); }
+.employers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: var(--s8); padding: clamp(24px, 4vw, 48px); background: var(--bg-white); border: 1px solid var(--line); border-radius: var(--radius); }
+@media (max-width: 959px) { .employers { grid-template-columns: 1fr; } }
+.employers-copy h3 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); letter-spacing: -.035em; }
+.employers-copy > p:not(.eyebrow):not(.price-line) { color: var(--ink-soft); }
+.employers .price-line { margin: var(--s3) 0; padding-top: var(--s2); border-top: 1px solid var(--line); font-weight: 500; }
+.employers .privacy { margin: 0 0 var(--s3); }
+.employers .privacy > div { padding: var(--s3); }
+.emp-quote { margin: 0; }
+.emp-quote blockquote { margin: 0 0 var(--s2); }
+.emp-quote blockquote p { margin: 0; font-size: 1.0625rem; }
+.emp-quote figcaption { display: flex; align-items: center; gap: 12px; }
+.emp-quote .avatar { width: 44px; height: 44px; font-size: 1rem; }
+
+/* 4.9 Trust ---------------------------------------------------------------- */
+.rule-bar { display: flex; height: 56px; margin-bottom: var(--s2); border-radius: 12px; overflow: hidden; }
+.rule-bar span { display: flex; align-items: center; padding: 0 16px; font-family: var(--font-mono); font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.rule-bar .r-members { flex: 0 0 80%; background: var(--accent); }
+.rule-bar .r-partners { flex: 1; background: var(--dn-home); justify-content: center; padding: 0; }
+.rule-legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: var(--fs-small); color: var(--ink-soft); }
+.rule-legend li { display: flex; align-items: center; gap: 10px; }
+.rule-legend i { flex-shrink: 0; width: 14px; height: 14px; border-radius: 4px; }
+.promises { list-style: none; padding: 0; margin: var(--s6) 0 var(--s2); display: grid; gap: var(--s2); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 959px) { .promises { grid-template-columns: 1fr; } }
+.promise { display: flex; flex-direction: column; padding: var(--s5) var(--s4) var(--s4); }
+.promise-n { margin-bottom: var(--s5); font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600; color: var(--accent-text); }
+.promise h3 { margin: 0 0 var(--s2); font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); letter-spacing: -.035em; line-height: 1.12; }
+.promise > p { margin: 0 0 var(--s4); color: var(--ink-soft); }
+.promise-visual { margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--line); }
+.promise .rule-bar { height: 44px; margin-bottom: 12px; }
+.not-tags, .yes-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.not-tags li, .yes-tags li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); font-size: var(--fs-xs); font-weight: 500; }
+.not-tags li { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: rgba(11, 15, 13, .35); }
+.not-tags .icon, .yes-tags .icon { width: 16px; height: 16px; stroke-width: 2.2; }
+.not-tags .icon { color: var(--ink-soft); }
+.yes-tags .icon { color: var(--accent-strong); }
+
+/* 4.10 Our story ----------------------------------------------------------- */
+.story-label { margin-top: var(--s10); }
+.stats { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 959px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .stats { grid-template-columns: 1fr; } }
+@media (min-width: 960px) { .stats--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stats .card { display: flex; flex-direction: column; height: 100%; }
+.stats .cite { margin-top: auto; padding-top: var(--s2); }
+.stat-num small { font-size: .5em; letter-spacing: -.02em; color: var(--night-soft); }
+.curves { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 959px) { .curves { grid-template-columns: 1fr; } }
+.curves h4 { font-size: var(--fs-h3); margin: var(--s3) 0 var(--s1); }
+.curves p { margin: 0; }
+.today { list-style: none; margin: 0 0 var(--s3); padding: var(--s5) 0; display: grid; gap: var(--s4); grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--night-line); border-bottom: 1px solid var(--night-line); }
+@media (max-width: 767px) { .today { grid-template-columns: 1fr; } }
+
+/* 4.12 Footer -------------------------------------------------------------- */
+.footer-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: var(--s4) clamp(48px, 9vw, 140px); margin-bottom: var(--s4); padding-bottom: var(--s5); border-bottom: 1px solid var(--night-line); }
+.site-footer .logo { color: var(--night-ink); }
+.site-footer .logo-mark { color: var(--accent-glow); }
+.footer-mission { margin: var(--s1) 0 0; color: var(--night-soft); }
+.footer-nav ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+
+/* Step 5 · interactive states --------------------------------------------- */
+/* Chat: typing indicator and message entrance */
+.typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 13px 14px; border-radius: 18px 18px 18px 6px; background: rgba(255, 255, 255, .08); }
+.typing--member { align-self: flex-end; border-radius: 18px 18px 6px 18px; background: rgba(25, 195, 125, .35); }
+.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--night-ink); animation: typing-dot 1s infinite ease-in-out; }
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes typing-dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.js .msg { animation: msg-in .35s var(--ease) backwards; }
+@keyframes msg-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* Concept dialog */
+.modal p { color: var(--ink-soft); }
+.modal .btn-row { margin-top: var(--s3); }
+.modal-kicker { margin: 0 0 var(--s1); font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--note); }
+
+/* 8. Motion preferences ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 9. Print: no navigation or animation, everything expanded ---------------- */
+@media print {
+  @page { margin: 14mm; }
+  html { scroll-behavior: auto; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .progress, .skip-link, .site-header, .chat-replay, .quiz-top, .quiz-nav, .quiz-result,
+  .typing, .btn, .modal, .hero-visual::before { display: none !important; }
+  .ribbon { background: none; color: #000; border-bottom: 1px solid #999; }
+  .ribbon a, a { color: #000; text-decoration: none; }
+  .hero, .section { padding-block: 24px; }
+  .section--night, .section--white, .site-footer, .price-card--featured { background: #fff !important; color: #000 !important; }
+  .section--night :where(p, h2, h3, h4, li, span, a, dt, dd, div, q), .site-footer * { color: #000 !important; }
+  .card, .callout, .notif, .msg { background: #fff !important; border-color: #bbb !important; box-shadow: none !important; }
+  .card, .persona, .price-card, .moments-list li, .callout { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  .js .q:not(.is-active) { display: block; }
+  .phone { width: auto; max-width: 380px; margin: 0; padding: 0; background: none; box-shadow: none; border: 1px solid #bbb; border-radius: 16px; }
+  .phone::before { display: none; }
+  .phone-screen { min-height: 0 !important; background: none !important; color: #000; }
+  .chat-head { background: none; }
+  .notif, .msg { animation: none !important; color: #000 !important; }
+  .chat .msg[hidden] { display: block !important; }
+  .chat { min-height: 0 !important; }
+  .msg--member { background: #eee !important; }
+  .notif-text, .notif-meta b, .lock-time, .chat-name, .approval-route, .approval-done, .approval-kicker { color: #000 !important; }
+    .table-wrap { overflow: visible; }
+  .note table { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-mark" viewBox="0 0 24 24"><rect x="2" y="3.5" width="9.5" height="17" rx="2.2" fill="currentColor"/><rect x="13.4" y="5" width="2.4" height="14" rx="1.2" fill="currentColor" opacity=".72"/><rect x="17.5" y="6.5" width="2.2" height="11" rx="1.1" fill="currentColor" opacity=".48"/><rect x="21.2" y="8" width="1.8" height="8" rx=".9" fill="currentColor" opacity=".28"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><path d="M3.5 11 8 6.5l3.5 3L19 2.5"/><path d="M15 2.5h4v4"/><ellipse cx="12" cy="17" rx="7" ry="2.75"/><path d="M5 17v1.75c0 1.52 3.13 2.75 7 2.75s7-1.23 7-2.75V17"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></symbol>
+<symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20s-7.4-4.5-8.9-9.1C2 7.4 4.2 4.5 7.3 4.5c2 0 3.4 1.1 4.7 2.8 1.3-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.2 6.4C19.4 15.5 12 20 12 20z"/><path d="M4.5 12.5H8l1.5-2.5 2.5 5 2-3.5h5.5"/></symbol>
+<symbol id="i-purpose" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="18.7" cy="9.8" r="2"/><circle cx="16.1" cy="17.7" r="2"/><circle cx="7.9" cy="17.7" r="2"/><circle cx="5.3" cy="9.8" r="2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3 20.5h18"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.5 15 2 2 3.5-3.5"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M5 8V7a2 2 0 0 1 2-2h10.5A1.5 1.5 0 0 1 19 6.5V8"/><rect x="3.5" y="8" width="17" height="12" rx="2.5"/><path d="M15.5 14h2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.5"/></symbol>
+<symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6.7 15.5 7M7.2 8.7l3.6 7M16.8 9.2l-3.6 6.6"/></symbol>
+<symbol id="i-scatter" viewBox="0 0 24 24"><rect x="3.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3" width="6.5" height="6.5" rx="1.5" transform="rotate(14 17.25 6.25)"/><rect x="4.5" y="14" width="6.5" height="6.5" rx="1.5" transform="rotate(-12 7.75 17.25)"/><rect x="14.5" y="14.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></symbol>
+<symbol id="i-ledger" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7.5h6M9 11h6"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.25"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6-.2 4.6 1.4 5 4.4"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5V9H9"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
+<symbol id="i-pie" viewBox="0 0 24 24"><path d="M11 4a8.5 8.5 0 1 0 9 9h-9z"/><path d="M14.5 3.5a7 7 0 0 1 6 6h-6z"/></symbol>
+<symbol id="i-doccheck" viewBox="0 0 24 24"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9z"/><path d="M14 3.5V9h5.5"/><path d="m8.5 14.5 2.2 2.2 4.3-4.4"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m11 3.5 1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="m18 15 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5M16.5 7l2.5 2.5M14.5 9l2 2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 5.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/><path d="m14 7 3 3"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="10" height="17" rx="1.5"/><path d="M14.5 9.5h4a1.5 1.5 0 0 1 1.5 1.5v9.5h-5.5"/><path d="M8 7.5h3M8 11h3M8 14.5h3M3 20.5h18"/></symbol>
+</defs>
+</svg>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+<div class="ribbon" id="top">
+<p class="container">Concept website · Next Chapter is a fictional company set in 2035, created for the ‘Company of 2035’ case.</p>
+</div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="#top" aria-label="Next Chapter, back to top">
+<svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>
+<span class="logo-word">Next Chapter</span>
+</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Menu</span></button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li><a href="#product">Product</a></li>
+<li><a href="#story">Our story</a></li>
+<li><a href="#why">Why it matters</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li class="nav-cta-mobile"><a href="#xray">Retirement X-Ray</a></li>
+</ul>
+</nav>
+<a class="btn btn-dark header-cta" href="#xray">Retirement X-Ray<span class="btn-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+</div>
+</header>
+<main id="content">
+<section class="hero" aria-labelledby="hero-title">
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">For the decade around retirement</p>
+<h1 id="hero-title">Plan the life, not just the money.</h1>
+<p class="lead">An AI chief of staff for the years around retirement: one plan for your pensions, investments, health and home, with the paperwork done for you.</p>
+<div class="btn-row">
+<a class="btn btn-primary" href="#xray">Get your Retirement X-Ray<span class="btn-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+<a class="btn btn-secondary" href="#maestro">Meet Maestro<span class="btn-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+</div>
+<ul class="trust-line" role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Nothing moves without your approval</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Licensed humans for decisions that can’t be undone</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><a href="#trust">See exactly how we’re paid</a></li>
+</ul>
+</div>
+<div class="hero-visual">
+<div class="phone" role="group" aria-labelledby="morning-title">
+<div class="phone-screen lock">
+<p class="lock-time" aria-hidden="true">07:42</p>
+<p class="lock-title" id="morning-title">A morning in 2035</p>
+<ul class="notifs" role="list">
+<li class="notif" style="--i:0">
+<span class="notif-app" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+<div class="notif-body"><p class="notif-meta"><b>Guardian</b><span>now</span></p><p class="notif-text">Blocked a suspicious loan offer sent to your number. Nothing was shared.</p></div>
+</li>
+<li class="notif" style="--i:1">
+<span class="notif-app" aria-hidden="true"><svg class="icon"><use href="#i-landmark"/></svg></span>
+<div class="notif-body"><p class="notif-meta"><b>INSS · public pension</b><span>6:00</span></p><p class="notif-text">Your benefit arrived in full this month. No unexpected deductions.</p></div>
+</li>
+<li class="notif" style="--i:2">
+<span class="notif-app" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>
+<div class="notif-body"><p class="notif-meta"><b>Decision Calendar</b><span>6:30</span></p><p class="notif-text">Health plan decision due in 12 days. Your comparison is ready.</p></div>
+</li>
+<li class="notif" style="--i:3">
+<span class="notif-app" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></span>
+<div class="notif-body"><p class="notif-meta"><b>Retirement Paycheck</b><span>7:00</span></p><p class="notif-text">This month’s transfer is ready. Tap to approve.</p></div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="product" class="section" aria-labelledby="product-title">
+<div class="container">
+<p class="eyebrow">What you get</p>
+<h2 id="product-title">Know when you can stop. We handle the rest.</h2>
+<p class="lead">We connect everything you have, show what each choice means and do the paperwork, always with your approval.</p>
+<p class="plan-across"><span>One plan across</span><span class="chip" data-domain="money"><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg>Money</span><span class="chip" data-domain="time"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg>Time</span><span class="chip" data-domain="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Home</span><span class="chip" data-domain="health"><svg class="icon" aria-hidden="true"><use href="#i-health"/></svg>Health</span><span class="chip" data-domain="purpose"><svg class="icon" aria-hidden="true"><use href="#i-purpose"/></svg>Purpose</span></p>
+<ol class="layers">
+<li class="card layer">
+<div class="layer-top"><span class="point-icon" aria-hidden="true"><svg class="icon"><use href="#i-map"/></svg></span><span class="layer-step">01 · Plan</span></div>
+<h3>Your number</h3>
+<p>When you can stop, and what you’ll have each month.</p>
+<ul class="ticks" role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>All your pensions, savings and property in one Transition Map</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Your social security record checked for gaps (Record Check)</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Stop date, home and health plan compared side by side</li>
+</ul>
+</li>
+<li class="card layer">
+<div class="layer-top"><span class="point-icon" aria-hidden="true"><svg class="icon"><use href="#i-pen"/></svg></span><span class="layer-step">02 · Act</span></div>
+<h3>Done for you</h3>
+<p>We prepare the paperwork. Nothing moves until you approve.</p>
+<ul class="ticks" role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Private pensions moved to lower-fee plans</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Your public pension (INSS) claim prepared and reviewed by a specialist</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Health plan options compared before your deadline</li>
+</ul>
+</li>
+<li class="card layer">
+<div class="layer-top"><span class="point-icon" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></span><span class="layer-step">03 · Monthly income</span></div>
+<h3>Paid and protected</h3>
+<p>One predictable income, watched over every day.</p>
+<ul class="ticks" role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Pensions, investments and rent combined into one monthly Retirement Paycheck</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>An investment plan built for income, run at your own bank or broker</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Guardian blocks scams, unauthorized deductions and predatory loan offers</li>
+</ul>
+</li>
+</ol>
+<p class="neutral-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>We don’t hold your money or sell our own financial products. We work with what you already have, across the whole market.</span></p>
+</div>
+</section>
+<section id="maestro" class="section section--night" data-nav="product" aria-labelledby="maestro-title">
+<div class="container">
+<p class="eyebrow">How it works</p>
+<h2 id="maestro-title">Meet Maestro. It explains, prepares and asks before it acts.</h2>
+<div class="maestro-grid">
+<div class="chat-col">
+<div class="phone phone--chat" role="group" aria-label="Chat demo: Maestro and Marta">
+<div class="phone-screen">
+<div class="chat-head">
+<span class="chat-avatar" aria-hidden="true"><svg><use href="#i-mark"/></svg></span>
+<div><span class="chat-name">Maestro</span><span class="chat-status">Your Next Chapter agent</span></div>
+</div>
+<div class="chat" data-chat aria-live="polite">
+<div class="msg msg--maestro"><span class="visually-hidden">Maestro: </span>Good morning, Marta. Your Transition Map is ready. I built three scenarios: stopping at 62, 63 or 65.</div>
+<div class="msg msg--member"><span class="visually-hidden">Marta: </span>Can I really stop at 63?</div>
+<div class="msg msg--maestro"><span class="visually-hidden">Maestro: </span>Yes, with two adjustments: a smaller home budget and a different health-plan option. I also found two private pension plans charging above-market fees.</div>
+<div class="msg msg--maestro"><span class="visually-hidden">Maestro: </span>Want me to prepare portability requests? You’ll approve each one before anything moves.</div>
+<div class="msg msg--member"><span class="visually-hidden">Marta: </span>Yes, prepare them.</div>
+<div class="msg msg--maestro msg--card">
+<div class="approval">
+<p class="approval-kicker"><span class="visually-hidden">Maestro: </span>Portability request</p>
+<p class="approval-route">Plan A <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="visually-hidden">to</span> lower-fee plan</p>
+<p class="approval-status">Ready to sign</p>
+<button class="btn btn-primary approve-btn" type="button" data-approve>Approve (demo)</button>
+<p class="approval-done" data-approved hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Approved in this demo. In real life you’d sign with gov.br, Brazil’s public digital identity.</span></p>
+</div>
+</div>
+<div class="msg msg--maestro"><span class="visually-hidden">Maestro: </span>One more thing: your decision on keeping the company health plan has a deadline. I’ve added it to your Decision Calendar and booked 30 minutes on Thursday with Ana, a certified planner.</div>
+</div>
+</div>
+</div>
+<div class="chat-foot">
+<p class="cite">Illustrative conversation. Fictional persona.</p>
+<button class="btn btn-ghost chat-replay" type="button" data-replay><svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>Replay</button>
+</div>
+<p class="disclaimer">Illustrative demo. Not financial advice.</p>
+</div>
+<div class="how">
+<h3 class="label-h">How far Maestro goes</h3>
+<ol class="steps3">
+<li style="--lvl:1"><span class="step-n" aria-hidden="true">1</span><div><h4>Explains</h4><p>Answers any question in plain words, on WhatsApp, by voice or in the app.</p></div></li>
+<li style="--lvl:2"><span class="step-n" aria-hidden="true">2</span><div><h4>Prepares</h4><p>Compares your options, drafts the forms and gathers the documents.</p></div></li>
+<li style="--lvl:3"><span class="step-n" aria-hidden="true">3</span><div><h4>Acts with your OK</h4><p>Moves money or files paperwork only after you approve. A licensed human reviews anything that can’t be undone.</p></div></li>
+</ol>
+<div class="callout">
+<svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg>
+<p>Numbers come from auditable engines built on Brazilian rules. The AI explains them; it never makes them up.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="stories" class="section" data-nav="product" aria-labelledby="stories-title">
+<div class="container">
+<h2 class="label-h" id="stories-title">In their words</h2>
+<ul class="personas personas--3" role="list">
+<li><figure class="card persona" data-domain="money">
+<blockquote><p>I thought I’d have to work until 65. Record Check found years of my work missing from my record, and a specialist confirmed the fix before anything was filed.</p></blockquote>
+<figcaption><span class="avatar" aria-hidden="true">C</span><span><span class="persona-name">Carlos, 58</span><span class="persona-role">Self-employed, Belo Horizonte</span></span></figcaption>
+</figure></li>
+<li><figure class="card persona" data-domain="purpose">
+<blockquote><p>I wanted to stay useful. Encore found me two mornings a week tutoring, and the extra income helps with my health plan.</p></blockquote>
+<figcaption><span class="avatar" aria-hidden="true">H</span><span><span class="persona-name">Helena, 64</span><span class="persona-role">Retired teacher, Recife</span></span></figcaption>
+</figure></li>
+<li><figure class="card persona" data-domain="time">
+<blockquote><p>I live far away. Family Circle shows me my mother is fine, not her bank balance.</p></blockquote>
+<figcaption><span class="avatar" aria-hidden="true">R</span><span><span class="persona-name">Ricardo, 47</span><span class="persona-role">Helena’s son</span></span></figcaption>
+</figure></li>
+</ul>
+<p class="cite">Fictional personas for this concept.</p>
+</div>
+</section>
+<section id="story" class="section section--night" aria-labelledby="story-title">
+<div class="container">
+<p class="eyebrow">Our story</p>
+<h2 id="story-title">We didn’t invent the worry. We built the plan.</h2>
+<p class="lead">People always cared about retirement. What changed is that one trusted agent can now see the whole picture, explain it in plain Portuguese and actually get things done.</p>
+<h3 class="label-h story-label">Why 2035</h3>
+<ul class="curves" role="list">
+<li class="card">
+<span class="point-icon" aria-hidden="true"><svg class="icon"><use href="#i-people"/></svg></span>
+<h4>Demography</h4>
+<p>Brazil’s largest generations turn 60, after about 15 years of mobile banking, WhatsApp and Pix (Brazil’s instant payment system).</p>
+</li>
+<li class="card">
+<span class="point-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+<h4>Agentic AI</h4>
+<p>AI agents with memory and the ability to act become reliable and cheap.</p>
+</li>
+<li class="card">
+<span class="point-icon" aria-hidden="true"><svg class="icon"><use href="#i-nodes"/></svg></span>
+<h4>Public digital rails</h4>
+<p>Open Finance, Open Insurance and gov.br (Brazil’s public digital identity and signature) become mature, shared rails.</p>
+</li>
+</ul>
+<h3 class="label-h story-label">Next Chapter today (2035)</h3>
+<ul class="today" role="list">
+<li><span class="stat-num">4 million</span><span class="stat-rule"></span><span class="stat-label">people using Next Chapter, including the free tier</span></li>
+<li><span class="stat-num">400,000</span><span class="stat-rule"></span><span class="stat-label">paying members</span></li>
+<li><span class="stat-num">700,000</span><span class="stat-rule"></span><span class="stat-label">people covered through employers, pension funds and public programs</span></li>
+</ul>
+</div>
+</section>
+<section id="trust" class="section" data-nav="story" aria-labelledby="trust-title">
+<div class="container">
+<p class="eyebrow">Trust</p>
+<h2 id="trust-title">We’re on your side. Here’s the proof.</h2>
+<ol class="promises">
+<li class="card promise">
+<span class="promise-n">01</span>
+<h3>We don’t sell financial products.</h3>
+<p>We rank the whole market and tell you when the best option isn’t a partner’s.</p>
+<div class="promise-visual"><p class="visually-hidden">We are not a:</p>
+<ul class="not-tags" role="list"><li><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Bank</li><li><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Insurer</li><li><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Asset manager</li></ul></div>
+</li>
+<li class="card promise">
+<span class="promise-n">02</span>
+<h3>You see how we’re paid.</h3>
+<p>Every partner fee appears next to the recommendation it relates to.</p>
+<div class="promise-visual">
+<div class="rule-bar" role="img" aria-label="Our rule: at least 80% of revenue comes from members and organizations; at most 20% from partners and the marketplace, capped and disclosed."><span class="r-members" aria-hidden="true">≥ 80%</span><span class="r-partners" aria-hidden="true">≤ 20%</span></div>
+<ul class="rule-legend" role="list" aria-hidden="true"><li><i style="background:var(--accent)"></i>Members and organizations</li><li><i style="background:var(--dn-home)"></i>Partners and marketplace, capped and disclosed</li></ul>
+</div>
+</li>
+<li class="card promise">
+<span class="promise-n">03</span>
+<h3>Your data stays yours.</h3>
+<p>Health data is treated as sensitive, as Brazil’s data protection law (LGPD) requires. Delete everything with one request.</p>
+<div class="promise-visual"><ul class="yes-tags" role="list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consent you can revoke</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No sale of individual data</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Employers see only anonymous group reports</li></ul></div>
+</li>
+</ol>
+</div>
+</section>
+<section id="why" class="section section--night" aria-labelledby="cliff-title">
+<div class="container">
+<p class="eyebrow">Why it matters</p>
+<h2 id="cliff-title">Retirement can last 25 to 30 years. The decisions that shape it arrive in about 24 months.</h2>
+<p class="lead">Somewhere between 30 and 50 connected decisions land at once, and many can’t be undone. Nobody coordinates them: the bank handles money, the health plan handles health, your family improvises the rest.</p>
+<h3 class="label-h story-label">The numbers in late 2026</h3>
+<ul class="stats stats--4" role="list">
+<li><div class="card"><span class="stat-num">95%</span><span class="stat-rule"></span><span class="stat-label">say they don’t have enough resources to retire</span><span class="cite">Icatu/Conversion, Oct 2026</span></div></li>
+<li><div class="card"><span class="stat-num">66%</span><span class="stat-rule"></span><span class="stat-label">turn to family and friends for retirement guidance; only 18% to financial specialists</span><span class="cite">Icatu/Conversion, Oct 2026</span></div></li>
+<li><div class="card"><span class="stat-num">19%</span><span class="stat-rule"></span><span class="stat-label">of people aged 50 to 60 feel financially prepared</span><span class="cite">Brasilprev, Nov 2026</span></div></li>
+<li><div class="card"><span class="stat-num">53%</span><span class="stat-rule"></span><span class="stat-label">of retirees had to keep working</span><span class="cite">Serasa, as reported in the press</span></div></li>
+</ul>
+<div class="moments story-label">
+<h3 class="label-h">Five moments that matter most</h3>
+<ol class="moments-list">
+<li><span class="moment-when">24 months before</span><p class="moment-what">Check your contribution record for gaps</p></li>
+<li><span class="moment-when">12 months before</span><p class="moment-what">Choose how your private pension is taxed</p><span class="badge badge--yes"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Can’t be undone</span></li>
+<li><span class="moment-when">6 months before</span><p class="moment-what">Decide where you’ll live</p><span class="badge badge--partly"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Hard to undo</span></li>
+<li class="moment--stop"><span class="moment-when">Your stop date</span><p class="moment-what">File for your benefit and decide on your health plan</p><span class="badge badge--yes"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Can’t be undone</span></li>
+<li><span class="moment-when">1 month after</span><p class="moment-what">Start a predictable monthly income</p></li>
+</ol>
+<p class="cite">Illustrative sequence. Real timing varies by person and by the rules in force.</p>
+</div>
+</div>
+</section>
+<section id="xray" class="section" data-nav="why" aria-labelledby="readiness-title">
+<div class="container xray-grid">
+<div class="xray-intro">
+<p class="eyebrow">Retirement X-Ray</p>
+<h2 id="readiness-title">Where do you stand? Seven questions, two minutes.</h2>
+<p class="lead">A taste of the free Retirement X-Ray. It runs only in your browser, and nothing you choose is stored or sent.</p>
+<div class="quiz-foot">
+<p class="disclaimer">Illustrative demo. Not financial advice.</p>
+</div>
+</div>
+<div class="card quiz" data-quiz>
+<div class="quiz-top">
+<p class="quiz-count" data-quiz-count>Question 1 of 7</p>
+<div class="quiz-bar" aria-hidden="true"><span data-quiz-bar></span></div>
+</div>
+<fieldset class="q is-active" data-q="phase">
+<legend>How far are you from stopping full-time work?</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="q1" value="stopped">Already stopped</label>
+<label class="opt"><input type="radio" name="q1" value="lt2">Less than 2 years</label>
+<label class="opt"><input type="radio" name="q1" value="2to5">2 to 5 years</label>
+<label class="opt"><input type="radio" name="q1" value="gt5">More than 5 years</label>
+</div>
+</fieldset>
+<fieldset class="q" data-q="money">
+<legend>Do you know how much you’ll spend each month after you stop?</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="q2" value="2">Yes, in detail</label>
+<label class="opt"><input type="radio" name="q2" value="1">Roughly</label>
+<label class="opt"><input type="radio" name="q2" value="0">No idea</label>
+</div>
+</fieldset>
+<fieldset class="q" data-q="money">
+<legend>Have you checked your social security contribution record for gaps?</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="q3" value="2">Yes</label>
+<label class="opt"><input type="radio" name="q3" value="1">Not sure</label>
+<label class="opt"><input type="radio" name="q3" value="0">No</label>
+</div>
+</fieldset>
+<fieldset class="q" data-q="health">
+<legend>If you have a company health plan, do you know your options when you leave?</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="q4" value="2">Yes</label>
+<label class="opt"><input type="radio" name="q4" value="0">Not really</label>
+<label class="opt"><input type="radio" name="q4" value="1">I don’t have one</label>
+</div>
+</fieldset>
+<fieldset class="q" data-q="home">
+<legend>Have you decided where you’ll live in this next chapter?</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="q5" value="2">Yes</label>
+<label class="opt"><input type="radio" name="q5" value="1">Thinking about it</label>
+<label class="opt"><input type="radio" name="q5" value="0">Not yet</label>
+</div>
+</fieldset>
+<fieldset class="q" data-q="time">
+<legend>What does a typical Tuesday morning look like after you stop?</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="q6" value="2">I have a clear picture</label>
+<label class="opt"><input type="radio" name="q6" value="1">A vague idea</label>
+<label class="opt"><input type="radio" name="q6" value="0">I haven’t thought about it</label>
+</div>
+</fieldset>
+<fieldset class="q" data-q="purpose">
+<legend>Is there something you want to keep doing, learn or give back?</legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="q7" value="2">Yes, clearly</label>
+<label class="opt"><input type="radio" name="q7" value="1">Some ideas</label>
+<label class="opt"><input type="radio" name="q7" value="0">Not yet</label>
+</div>
+</fieldset>
+<div class="quiz-nav">
+<button class="btn btn-secondary" type="button" data-back disabled>Back</button>
+<button class="btn btn-primary" type="button" data-next disabled>Next<span class="btn-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></button>
+</div>
+<div class="quiz-result" data-result tabindex="-1" aria-live="polite" hidden>
+<h3 class="label-h">Your result</h3>
+<p class="lead" data-phase></p>
+<ul class="bars" role="list">
+<li class="bar-row" data-domain="money"><span class="bar-name"><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg>Money</span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-status" data-status></span></li>
+<li class="bar-row" data-domain="time"><span class="bar-name"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg>Time</span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-status" data-status></span></li>
+<li class="bar-row" data-domain="home"><span class="bar-name"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Home</span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-status" data-status></span></li>
+<li class="bar-row" data-domain="health"><span class="bar-name"><svg class="icon" aria-hidden="true"><use href="#i-health"/></svg>Health</span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-status" data-status></span></li>
+<li class="bar-row" data-domain="purpose"><span class="bar-name"><svg class="icon" aria-hidden="true"><use href="#i-purpose"/></svg>Purpose</span><span class="bar-track" aria-hidden="true"><span class="bar-fill"></span></span><span class="bar-status" data-status></span></li>
+</ul>
+<h4>Your first three moves</h4>
+<ol class="moves" data-moves></ol>
+<p>In the full Retirement X-Ray, Maestro would connect your accounts, with your consent, and build your Transition Map.</p>
+<div class="btn-row">
+<button class="btn btn-secondary" type="button" data-restart>Start over</button>
+<a class="btn btn-primary" href="#concept" data-open-dialog>Continue (demo)<span class="btn-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+</div>
+</div>
+<noscript><p>Turn on JavaScript to see your result. It runs only in your browser.</p></noscript>
+</div>
+</div>
+</section>
+<section id="pricing" class="section" aria-labelledby="pricing-title">
+<div class="container">
+<p class="eyebrow">Pricing</p>
+<h2 id="pricing-title">Simple plans. No commissions hidden in the advice.</h2>
+<ul class="pricing pricing--3" role="list">
+<li class="card price-card">
+<h3>Essential</h3>
+<p class="price"><span class="price-amount">Free</span></p>
+<ul class="ticks" role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Retirement X-Ray</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>A basic Transition Map</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Plain-language guides</li>
+</ul>
+<a class="btn btn-secondary" href="#xray">Start free</a>
+</li>
+<li class="card price-card">
+<h3>Plus</h3>
+<p class="price"><span class="price-amount">R$49</span><span class="price-per">/month</span></p>
+<ul class="ticks" role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Maestro in full</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Transition Map and scenarios</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Decision Calendar and Record Check</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Retirement Rehearsal and Guardian</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Execution with your approval</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Human review on irreversible decisions</li>
+</ul>
+<a class="btn btn-secondary" href="#concept" data-open-dialog>Get Plus (demo)</a>
+</li>
+<li class="card price-card price-card--featured section--night">
+<p class="price-ribbon">Popular with adult children</p>
+<h3>Family</h3>
+<p class="price"><span class="price-amount">R$79</span><span class="price-per">/month</span></p>
+<ul class="ticks" role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Everything in Plus for a couple or for a parent</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Family Circle with access you control</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Joint planning, including protection for the surviving partner</li>
+</ul>
+<a class="btn btn-primary" href="#concept" data-open-dialog>Get Family (demo)</a>
+</li>
+</ul>
+<div class="addon">
+<p><strong>Concierge, R$149/month</strong> Everything in Family, plus a dedicated certified planner and regular one-to-one sessions.</p>
+<a class="btn btn-ghost" href="#concept" data-open-dialog>Get Concierge (demo)</a>
+</div>
+<p class="price-note">Prices in 2026 reais (case assumption).</p>
+<div class="employers" id="employers">
+<div class="employers-copy">
+<p class="eyebrow">For employers, pension funds and the public sector</p>
+<h3>Help your people leave well.</h3>
+<p>A continuous pre-retirement program, not a one-off workshop. It includes decision support for voluntary dismissal programs (PDV), when people have weeks to make a decision that shapes decades. Afterwards, members can continue on their own.</p>
+<p class="price-line">From R$18 to R$25 per eligible employee aged 50+, per month, for 12 to 24 months.</p>
+<a class="btn btn-dark" href="#concept" data-open-dialog>Talk to us (demo)<span class="btn-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
+</div>
+<div class="employers-side">
+<div class="privacy">
+<div class="see">
+<h3>What you see</h3>
+<ul role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Participation and satisfaction</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Anonymized readiness by group (minimum group sizes)</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Program outcomes in aggregate</li>
+</ul>
+</div>
+<div class="never">
+<h3>What you never see</h3>
+<ul role="list">
+<li><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Anyone’s balances</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Health information</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Individual plans</li>
+<li><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Retirement dates</li>
+</ul>
+</div>
+</div>
+<figure class="emp-quote" data-domain="health">
+<blockquote><p>Our people leave with a plan, and I never see anyone’s private data.</p></blockquote>
+<figcaption><span class="avatar" aria-hidden="true">P</span><span><span class="persona-name">Patrícia, 46</span><span class="persona-role">Head of benefits at an industrial company · fictional persona</span></span></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-top">
+<div>
+<a class="logo" href="#top" aria-label="Next Chapter, back to top">
+<svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>
+<span class="logo-word">Next Chapter</span>
+</a>
+<p class="footer-mission">Plan the life, not just the money.</p>
+</div>
+<nav class="footer-nav" aria-label="Footer">
+<ul>
+<li><a href="#product">Product</a></li>
+<li><a href="#story">Our story</a></li>
+<li><a href="#why">Why it matters</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#xray">Retirement X-Ray</a></li>
+</ul>
+</nav>
+</div>
+<p class="footer-note">Prices and 2035 figures are the author’s scenarios, not reported data. Figures shown with a source are public data reported in 2026.</p>
+<p class="footer-legal" id="concept">© 2035 Next Chapter · A fictional company created for the ‘Company of 2035’ case · Not a real financial service · Nothing on this site is financial advice.</p>
+</div>
+</footer>
+<dialog class="modal" id="concept-dialog" aria-labelledby="dialog-title">
+<p class="modal-kicker">‘Company of 2035’ case</p>
+<h2 id="dialog-title">This is a concept demo</h2>
+<p>This is a concept website for a fictional company set in 2035. There’s nothing to sign up for, and nothing you do here is collected.</p>
+<div class="btn-row">
+<button class="btn btn-primary" type="button" data-dialog-close>Close</button>
+</div>
+</dialog>
+<script>
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  root.classList.remove('no-js');
+  root.classList.add('js');
+  if (!root.lang) root.lang = 'en';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hasIO = 'IntersectionObserver' in window;
+  var $ = function (s, c) { return (c || doc).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  /* 5.1 Reading progress ---------------------------------------------------- */
+  var bar = $('.progress-bar'), ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var max = root.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 5.1 Mobile menu --------------------------------------------------------- */
+  var toggle = $('.menu-toggle'), nav = $('#site-nav'), toggleUse = $('use', toggle);
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggleUse.setAttribute('href', open ? '#i-close' : '#i-menu');
+  }
+  toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
+  });
+
+  /* 5.1 Active nav link ----------------------------------------------------- */
+  var navLinks = $$('.site-nav a[href^="#"]');
+  if (hasIO) {
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var hash = '#' + (en.target.dataset.nav || en.target.id);
+        navLinks.forEach(function (a) {
+          if (a.getAttribute('href') === hash) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    $$('main > section').forEach(function (s) { navIO.observe(s); });
+  }
+
+  /* 5.3 Chat demo ----------------------------------------------------------- */
+  var chat = $('[data-chat]');
+  if (chat) {
+    var msgs = $$('.msg', chat), run = 0;
+    var approveBtn = $('[data-approve]', chat), approved = $('[data-approved]', chat);
+    var typing = doc.createElement('div');
+    typing.className = 'typing';
+    typing.setAttribute('aria-hidden', 'true');
+    typing.innerHTML = '<span></span><span></span><span></span>';
+
+    approveBtn.addEventListener('click', function () {
+      approveBtn.hidden = true;
+      approved.hidden = false;
+      approved.tabIndex = -1;
+      approved.focus();
+    });
+    var resetApproval = function () { approveBtn.hidden = false; approved.hidden = true; };
+    var showAll = function () { typing.remove(); msgs.forEach(function (m) { m.hidden = false; }); };
+    var prime = function () {
+      // reserve the full height so the page doesn't jump while messages appear
+      showAll();
+      chat.style.minHeight = '';
+      chat.style.minHeight = chat.offsetHeight + 'px';
+      msgs.forEach(function (m) { m.hidden = true; });
+    };
+    var playChat = async function () {
+      var id = ++run;
+      resetApproval();
+      if (reduce.matches) { showAll(); return; }
+      prime();
+      for (var k = 0; k < msgs.length; k++) {
+        var m = msgs[k];
+        await wait(300);
+        if (id !== run) return;
+        typing.classList.toggle('typing--member', m.classList.contains('msg--member'));
+        chat.insertBefore(typing, m);
+        await wait(700 + Math.random() * 500);
+        if (id !== run) return;
+        typing.remove();
+        m.hidden = false;
+      }
+    };
+    $('[data-replay]').addEventListener('click', playChat);
+  }
+
+  /* 5.5 Retirement X-Ray quiz (in-browser only: no storage, no network) ---------- */
+  var quiz = $('[data-quiz]');
+  if (quiz) {
+    var qs = $$('.q', quiz), qi = 0;
+    var next = $('[data-next]', quiz), back = $('[data-back]', quiz), nextLabel = next.firstChild;
+    var count = $('[data-quiz-count]', quiz), qbar = $('[data-quiz-bar]', quiz);
+    var qtop = $('.quiz-top', quiz), qnav = $('.quiz-nav', quiz), result = $('[data-result]', quiz);
+    var PHASE = {
+      stopped: 'You’re in Life Ops. It’s not too late to strengthen the plan.',
+      lt2: 'You’re inside the transition window, when most irreversible decisions happen.',
+      '2to5': 'You’re in the prepare window. It’s the best time to start.',
+      gt5: 'Starting early is a gift: small moves now compound.'
+    };
+    var STATUS = ['Start here', 'Worth a closer look', 'On track'];
+    var MOVES = {
+      money: 'Run a Record Check and build your Transition Map.',
+      health: 'Compare keeping your company health plan with your other options, before the deadline.',
+      home: 'Simulate staying, adapting, downsizing or moving, side by side.',
+      time: 'Try a 30-day Retirement Rehearsal before you commit.',
+      purpose: 'Explore Encore: mentoring, volunteering, learning or paid projects.'
+    };
+    var ORDER = ['money', 'health', 'home', 'time', 'purpose'];
+    var picked = function (n) { return $('input:checked', qs[n]); };
+    var score = function (n) { return Number(picked(n).value); };
+
+    var show = function (n, focus) {
+      qi = n;
+      qs.forEach(function (q, j) { q.classList.toggle('is-active', j === n); });
+      count.textContent = 'Question ' + (n + 1) + ' of ' + qs.length;
+      qbar.style.setProperty('--p', (n + 1) / qs.length);
+      back.disabled = n === 0;
+      next.disabled = !picked(n);
+      nextLabel.textContent = n === qs.length - 1 ? 'See my result' : 'Next';
+      if (focus) { qs[n].tabIndex = -1; qs[n].focus(); }
+    };
+    var finish = function () {
+      var s = {
+        money: Math.floor((score(1) + score(2)) / 2),
+        health: score(3), home: score(4), time: score(5), purpose: score(6)
+      };
+      $('[data-phase]', result).textContent = PHASE[picked(0).value];
+      $$('.bar-row', result).forEach(function (row) {
+        var v = s[row.dataset.domain], fill = $('.bar-fill', row);
+        $('[data-status]', row).textContent = STATUS[v];
+        fill.style.setProperty('--v', 0);
+        setTimeout(function () { fill.style.setProperty('--v', Math.max(0.04, v / 2)); }, 60);
+      });
+      var moves = ORDER.filter(function (d) { return s[d] < 2; })
+        .sort(function (a, b) { return s[a] - s[b] || ORDER.indexOf(a) - ORDER.indexOf(b); })
+        .slice(0, 3)
+        .map(function (d) { return MOVES[d]; });
+      if (moves.length < 3) moves.push('Keep your plan current with an annual review.');
+      $('[data-moves]', result).innerHTML = moves.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      qs.forEach(function (q) { q.classList.remove('is-active'); });
+      qtop.hidden = qnav.hidden = true;
+      result.hidden = false;
+      result.focus();
+    };
+
+    quiz.addEventListener('change', function (e) { if (e.target.type === 'radio') next.disabled = false; });
+    back.addEventListener('click', function () { if (qi > 0) show(qi - 1, true); });
+    next.addEventListener('click', function () {
+      if (!picked(qi)) return;
+      if (qi < qs.length - 1) show(qi + 1, true); else finish();
+    });
+    $('[data-restart]', quiz).addEventListener('click', function () {
+      $$('input', quiz).forEach(function (r) { r.checked = false; });
+      result.hidden = true;
+      qtop.hidden = qnav.hidden = false;
+      show(0, true);
+    });
+    show(0);
+  }
+
+  /* 5.7 Concept dialog ------------------------------------------------------ */
+  var dlg = $('#concept-dialog');
+  if (dlg && typeof dlg.showModal === 'function') {
+    var trigger = null;
+    doc.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-open-dialog]');
+      if (!t) return;
+      e.preventDefault();
+      trigger = t;
+      dlg.showModal();
+    });
+    $('[data-dialog-close]', dlg).addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) {
+      if (e.target !== dlg) return;
+      var r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+    dlg.addEventListener('close', function () { if (trigger) trigger.focus(); });
+  }
+
+  /* Print: expand every <details> and show the whole conversation ----------- */
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    openedForPrint = $$('details:not([open])');
+    openedForPrint.forEach(function (d) { d.open = true; });
+    if (chat) { run++; showAll(); }
+  });
+  window.addEventListener('afterprint', function () {
+    openedForPrint.forEach(function (d) { d.open = false; });
+    openedForPrint = [];
+  });
+})();
+</script>
+</body>
+</html>
